@@ -474,9 +474,4 @@ The most useful part for me was digging underneath the ORM. The Database Inspect
 
 ---
 
-## References
 
-- Android Developers, *Save data in a local database using Room*: https://developer.android.com/training/data-storage/room
-- SQLite, *The ON CONFLICT clause*: https://www.sqlite.org/lang_conflict.html
-- SQLite, *Foreign key support*: https://www.sqlite.org/foreignkeys.html
-- Claude (Anthropic): AI assistance as described in Section 9; full prompt log in the Check-in 3 report.
