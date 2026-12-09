@@ -110,6 +110,8 @@ JOIN Product p ON p.product_id = o.product_id
 WHERE p.product_name = 'Standing Desk';
 ```
 
+
+
 The full statements for history, stats and the buy signal are in `data/dao/Daos.kt` (the buy signal is the `BUY_SIGNAL_SELECT` query).
 
 ---
@@ -172,6 +174,8 @@ Bad input is stopped in three places.
 | Validation unit tests | 24 | `app/src/test/.../domain/ValidatorsTest` |
 | Database tests | 13 | `app/src/androidTest/.../data/PriceDropDatabaseTest` |
 | UI tests | 8 | `app/src/androidTest/` |
+<img width="1842" height="602" alt="Test results" src="https://github.com/user-attachments/assets/b2b91148-36fe-4eb1-9913-71c61edfc0c0" />
+
 
 The database and UI tests need the emulator running. They reset the app's data back to the sample data when they run.
 
@@ -213,6 +217,7 @@ SQLite runs `INSERT OR REPLACE` as a `DELETE` followed by an `INSERT`. The delet
 SELECT COUNT(*) FROM PriceObservation WHERE product_id = 2
 
 ```
+<img width="1917" height="418" alt="image" src="https://github.com/user-attachments/assets/817990e1-1b8d-41b2-b881-9b2d0be1c5be" />
 
 ```sql
 INSERT OR REPLACE INTO Product (product_id, product_name, category_id, target_price) VALUES (2, 'Running Shoes', 2, 85.00)
@@ -229,6 +234,7 @@ The count went from 2 to 0.
 ```sql
 UPDATE Product SET target_price = 320 WHERE product_name = 'Standing Desk'
 ```
+<img width="317" height="396" alt="image" src="https://github.com/user-attachments/assets/398ec939-d0bb-4dbf-a45b-5e460fd752c1" />
 
 The count for Standing Desk stayed at 3.
 
@@ -283,9 +289,6 @@ Claude (Anthropic), used through the Claude chat interface.
 | Data | Added extra products, categories, stores and prices through the app |
 | Verification | Ran the app, reproduced the roadblock in the Database Inspector and recorded the demo |
 
-### Where the full record is
-
-The prompts I sent, a summary of each response and how it changed my work are listed in the References section of my Check-in 3 report.
 
 ---
 
@@ -298,21 +301,11 @@ The prompts I sent, a summary of each response and how it changed my work are li
 
 ---
 
-## 11. Project Structure
+## 11.Conclusion
 
-```
-PriceDropDiary/
-├── app/
-│   └── src/
-│       ├── main/java/com/devraj/pricedropdiary/
-│       │   ├── data/        entity, dao, repository, database
-│       │   ├── domain/      Validators.kt
-│       │   └── ui/          Compose screens
-│       ├── test/            24 unit tests
-│       └── androidTest/     13 database tests, 8 UI tests
-├── docs/                    roadblock_repro.sql, ER diagram
-├── gradle/
-├── build.gradle.kts
-├── settings.gradle.kts
-└── README.md
-```
+PriceDrop Diary ended up as a working offline Android app. It tracks prices across stores, shows the lowest and average price, and tells me when a deal is actually worth buying. The 3NF schema stayed exactly the same; Room just connected it to the screens.
+
+The most useful part for me was digging underneath the ORM. One innocent-looking `REPLACE` was quietly wiping a product's price history through a cascade rule I'd designed myself, and Room had silently dropped my CHECK constraints. Both are fixed and tested now. My takeaway: an ORM saves time, but you still have to check the SQL it runs.
+
+
+
