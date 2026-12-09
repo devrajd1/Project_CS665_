@@ -210,7 +210,7 @@ SQLite runs `INSERT OR REPLACE` as a `DELETE` followed by an `INSERT`. The delet
 2. Ran the same statement in Android Studio's **Database Inspector** and counted the prices before and after:
 
 ```sql
-SELECT COUNT(*) FROM PriceObservation WHERE product_id = 2<img width="1857" height="397" alt="image" src="https://github.com/user-attachments/assets/10c3d436-6913-410b-9f46-0c5fe5f72db0" />
+SELECT COUNT(*) FROM PriceObservation WHERE product_id = 2
 
 ```
 
