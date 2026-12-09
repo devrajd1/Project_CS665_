@@ -9,7 +9,7 @@
 | Check-in | Check-in 3 |
 | Platform | Android mobile application |
 | Stack | Kotlin, Jetpack Compose, Room (ORM), SQLite |
-| Demo video | Submitted separately as an unlisted YouTube link |
+| Demo video | https://youtu.be/uVECyI98c48 |
 
 ---
 
