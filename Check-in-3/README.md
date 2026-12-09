@@ -97,7 +97,8 @@ SELECT * FROM Product WHERE category_id = 1;
 **Count the prices stored for one product** (used while debugging the roadblock):
 
 ```sql
-SELECT COUNT(*) FROM PriceObservation WHERE product_id = 2;
+SELECT COUNT(*) FROM PriceObservation WHERE product_id = 2;<img width="1857" height="397" alt="image" src="https://github.com/user-attachments/assets/5f161dd0-5482-455d-9600-87e0be50f200" />
+
 ```
 
 **Count prices by product name:**
@@ -209,7 +210,8 @@ SQLite runs `INSERT OR REPLACE` as a `DELETE` followed by an `INSERT`. The delet
 2. Ran the same statement in Android Studio's **Database Inspector** and counted the prices before and after:
 
 ```sql
-SELECT COUNT(*) FROM PriceObservation WHERE product_id = 2
+SELECT COUNT(*) FROM PriceObservation WHERE product_id = 2<img width="1857" height="397" alt="image" src="https://github.com/user-attachments/assets/10c3d436-6913-410b-9f46-0c5fe5f72db0" />
+
 ```
 
 ```sql
