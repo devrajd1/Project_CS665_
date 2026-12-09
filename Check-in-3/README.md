@@ -97,7 +97,7 @@ SELECT * FROM Product WHERE category_id = 1;
 **Count the prices stored for one product** (used while debugging the roadblock):
 
 ```sql
-SELECT COUNT(*) FROM PriceObservation WHERE product_id = 2;<img width="1857" height="397" alt="image" src="https://github.com/user-attachments/assets/5f161dd0-5482-455d-9600-87e0be50f200" />
+SELECT COUNT(*) FROM PriceObservation WHERE product_id = 2;
 
 ```
 
