@@ -10,7 +10,7 @@
 | Check-in | Check-in 3: High-Level Integration & Demonstration |
 | Platform | Android mobile application |
 | Stack | Kotlin, Jetpack Compose, Room (ORM), SQLite |
-| Demo video | https://youtu.be/uVECyI98c48 |
+| Demo video | [https://youtu.be/uVECyI98c48](https://youtu.be/7KPWS2JjaWE) |
 
 ---
 
@@ -62,7 +62,8 @@ The design is in third normal form (3NF) with four tables. The Room entities use
 | Product → PriceObservation | One-to-many | CASCADE: deleting a product deletes its prices |
 | Store → PriceObservation | One-to-many | CASCADE: the app warns how many prices will go before deleting |
 
-![PriceDrop Diary ER diagram](docs/PriceDrop_Diary_ER_Diagram.png)
+<img width="2149" height="856" alt="ER_Diagram" src="https://github.com/user-attachments/assets/654dd200-849f-4ff0-abcb-56c8e61752e7" />
+
 
 ### Values That Are Calculated, Never Stored
 
@@ -137,6 +138,14 @@ Deals appear as green **BUY NOW** cards on the main screen and on the bell scree
 | Validators | `domain/Validators.kt` | Checks every input before it reaches the repository |
 
 ### How the App Talks to the Database
+
+```mermaid
+flowchart LR
+    A["Screens: Product List /<br/>Detail / Log Price /<br/>Stores / Signals"] --> B["Validators<br/>(front-end checks)"]
+    B --> C["PriceDropRepository<br/>(duplicate checks)"]
+    C --> D["DAOs<br/>(Room ORM)"]
+    D --> E[("SQLite:<br/>Category,<br/>Product,<br/>Store,<br/>PriceObservation")]
+```
 
 When I save a price:
 
@@ -220,7 +229,11 @@ The database and UI tests need the emulator running. They reset the app's data b
 
 ### Test Results
 
-![Automated test results](screenshots/test_results.png)
+<img width="1907" height="782" alt="Test results" src="https://github.com/user-attachments/assets/ad3d4f2d-0089-4d05-9a9c-8ca9c2d2c110" />
+<img width="1877" height="692" alt="DataBase Test" src="https://github.com/user-attachments/assets/ed198b4c-69bb-4a79-82eb-5271752e25d9" />
+<img width="1902" height="640" alt="UI Test" src="https://github.com/user-attachments/assets/fe065a1a-0042-4335-a633-74652b78a933" />
+
+
 
 ### Manual Test Cases
 
@@ -267,17 +280,18 @@ The error message showed what was really going on. The inspector doesn't run my 
 ```sql
 SELECT COUNT(*) FROM PriceObservation WHERE product_id = 2
 ```
+<img width="1825" height="353" alt="image" src="https://github.com/user-attachments/assets/03b8cbf8-c79b-4bf9-8076-595c9ab879a3" />
 
-![Count before REPLACE](screenshots/roadblock_count_before.png)
 
 ```sql
 INSERT OR REPLACE INTO Product (product_id, product_name, category_id, target_price) VALUES (2, 'Running Shoes', 2, 85.00)
 SELECT COUNT(*) FROM PriceObservation WHERE product_id = 2
 ```
+<img width="1877" height="367" alt="image" src="https://github.com/user-attachments/assets/6aee0767-ad3c-4ff1-9cc2-5d8e2a36c8ec" />
 
-![Count after REPLACE](screenshots/roadblock_count_after.png)
 
 The count went from 2 to 0, and when I opened Running Shoes in the app, it showed no prices.
+<img width="1870" height="481" alt="image" src="https://github.com/user-attachments/assets/9c4c56cd-4c9b-4913-aefe-4c381539bcce" />
 
 Then I confirmed that a real UPDATE keeps the history:
 
@@ -285,7 +299,6 @@ Then I confirmed that a real UPDATE keeps the history:
 UPDATE Product SET target_price = 320 WHERE product_name = 'Standing Desk'
 ```
 
-![Standing Desk count after UPDATE](screenshots/roadblock_update.png)
 
 The count for Standing Desk stayed at 3.
 
@@ -325,9 +338,8 @@ AI was used as a supporting resource rather than a replacement for my developmen
 
 ### Tool Used
 
-- **AI Tool:** Claude (Anthropic)
+- **AI Tool:** Claude 
 - **Interface:** Claude Chat Interface
-- **Period:** December 2026
 - **Purpose:** Technical guidance, debugging assistance, conceptual clarification, and problem-solving.
 
 ### What I Did
