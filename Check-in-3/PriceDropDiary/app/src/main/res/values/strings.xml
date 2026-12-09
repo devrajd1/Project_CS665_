@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">PriceDrop Diary</string>
+    <string name="channel_name">Buy-now alerts</string>
+    <string name="channel_desc">Alerts when a logged price looks like a real deal</string>
+</resources>

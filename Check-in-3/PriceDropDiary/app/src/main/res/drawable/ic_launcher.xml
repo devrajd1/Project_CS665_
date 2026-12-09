@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Simple price-tag launcher icon -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <path
+        android:fillColor="#1B6B4A"
+        android:pathData="M24,0 A24,24 0 1,1 23.99,0 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M13,14 L25,14 L36,25 L25,36 L14,25 Z" />
+    <path
+        android:fillColor="#1B6B4A"
+        android:pathData="M19,18.5 A2.5,2.5 0 1,1 18.99,18.5 Z" />
+    <path
+        android:fillColor="#1B6B4A"
+        android:pathData="M24,24 L31,24 L27.5,30 Z" />
+</vector>
