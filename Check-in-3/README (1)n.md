@@ -446,16 +446,10 @@ This helped me understand how changes to price observations can propagate to the
 
 AI was used as a technical reference and debugging assistant rather than as a replacement for my development work.
 
-I wrote and implemented the application code, made the database and application design decisions, performed the testing, and verified the final behavior. AI responses were used to improve my understanding of technical issues and investigate potential solutions.
+I wrote and implemented the application code with the referance of AI, made the database and application design decisions, performed the testing, and verified the final behavior. AI responses were used to improve my understanding of technical issues and investigate potential solutions.
 
 The final implementation decisions were made after reviewing and testing the behavior in my own development environment.
 
-### References
-
-- Claude (Anthropic), AI assistance used during development, December 2026. Prompt summaries, response summaries, and corresponding project outcomes are documented above.
-- Android Developers, [Save data in a local database using Room](https://developer.android.com/training/data-storage/room).
-- SQLite, [The ON CONFLICT clause](https://www.sqlite.org/lang_conflict.html).
-- SQLite, [Foreign key support](https://www.sqlite.org/foreignkeys.html).
 
 ## 10. Limitations
 
